@@ -1,0 +1,9 @@
+{
+  "skills": [
+    {
+      "name": "travel-website-builder",
+      "filePath": ".opencode/skills/travel-website-builder.md",
+      "description": "Build or extend a bilingual (Arabic/English) travel management website with pricing dashboards, booking forms, print/PDF, WhatsApp integration, and PWA support. Covers index portal, destination pages, cards, Unsplash photos, and all interactive features used in AL JUDE Travel & Tourism."
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ø§Ù„Ø¬ÙˆØ¯ Ù„Ù„Ø³ÙŠØ§Ø­Ø©">
+  <link rel="apple-touch-icon" href="icon.svg">
+<title>الجود للسياحة والسفر — نظام إدارة التسعير | AL JUDE Travel & Tourism</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold2:#e8c97a;--dark:#0a1628;--dark2:#0d1a2e;--card:#111e35;--border:rgba(201,168,76,0.2);--text:#e8e0d0;--text2:#a0a8b8;--green:#22c55e;--blue:#3b82f6;--purple:#a78bfa;--orange:#f59e0b;--red:#ef4444;--teal:#2dd4bf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text);min-height:100vh}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#0a1628,#111e35);border-bottom:2px solid var(--gold);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.header-logo{display:flex;align-items:center;gap:12px}
+.header-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#0a1628;flex-shrink:0}
+.header-logo-text .en{font-size:14px;font-weight:800;color:var(--gold);letter-spacing:1px;display:block}
+.header-logo-text .ar{font-size:12px;color:var(--text2);display:block}
+
+/* HERO */
+.hero{text-align:center;padding:56px 24px 48px;background:linear-gradient(180deg,rgba(201,168,76,.08) 0%,transparent 70%);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;background-image:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663670038038/RyyN5FYW5GWppQR9dCRcsT/hero_main-SddpFpsETZQNdjgqYMM3Ru.webp');opacity:.15}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,.05) 0%,transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(59,130,246,.05) 0%,transparent 50%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 18px;background:rgba(201,168,76,.1);border:1px solid var(--border);border-radius:20px;font-size:13px;color:var(--gold);letter-spacing:1px;margin-bottom:18px;position:relative}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:900;margin-bottom:14px;line-height:1.3;position:relative}
+.hero h1 .hl{color:var(--gold)}
+.hero p{font-size:16px;color:var(--text2);max-width:600px;margin:0 auto 28px;line-height:1.8;position:relative}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;margin-bottom:36px}
+.hero-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:800;transition:all .25s}
+.hero-btn-primary{background:var(--gold);color:#0a1628}
+.hero-btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,.3)}
+.hero-btn-secondary{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.hero-btn-secondary:hover{transform:translateY(-2px);border-color:var(--gold)}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:28px;font-weight:900;color:var(--gold);line-height:1}
+.hero-stat-label{font-size:12px;color:var(--text2);margin-top:4px}
+
+/* SYSTEM BAR */
+.sysbar{background:var(--dark2);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.sysbar-label{color:var(--text2);font-size:11px;font-weight:700;letter-spacing:1px}
+.sysbar-item{display:flex;align-items:center;gap:6px}
+.sysbar-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sysbar-dot.green{background:var(--green)}
+
+/* NAV */
+.nav{background:var(--dark2);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;position:sticky;top:0;z-index:99;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-link{padding:12px 20px;border:none;background:transparent;color:var(--text2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;text-decoration:none;cursor:pointer;flex-shrink:0}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.nav-link.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,.05)}
+
+/* SEARCH */
+.search-wrap{padding:10px 24px;background:var(--dark2);border-bottom:1px solid var(--border)}
+.search-input{width:100%;max-width:500px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none}
+.search-input:focus{border-color:var(--gold)}
+.search-input::placeholder{color:var(--text2)}
+
+/* SECTIONS */
+.content{padding:20px 24px 60px;max-width:1400px;margin:0 auto}
+.section{margin-bottom:36px}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.section-header-bar{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.section-title{font-size:18px;font-weight:800;color:var(--gold);white-space:nowrap}
+.section-count{font-size:11px;color:var(--text2);background:var(--card);border:1px solid var(--border);border-radius:6px;padding:2px 8px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+
+/* CARD WITH GRADIENT BACKGROUNDS */
+.card{position:relative;border-radius:16px;overflow:hidden;transition:all .3s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.card-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;transition:transform .4s}
+.card:hover .card-bg{transform:scale(1.08)}
+.card-overlay{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(10,22,40,.15) 0%,rgba(10,22,40,.85) 100%)}
+.card-bg.egypt{background:linear-gradient(135deg,#0f3b2e,#1a6b4a)}
+.card-bg.turkey{background:linear-gradient(135deg,#0f2b4a,#1a4f7a)}
+.card-bg.caucasus{background:linear-gradient(135deg,#2d1b4e,#4a2d7a)}
+.card-bg.asia{background:linear-gradient(135deg,#3d2a0e,#6b4a15)}
+.card-bg.local{background:linear-gradient(135deg,#3d0e0e,#6b1a1a)}
+.card-bg.services{background:linear-gradient(135deg,#1a1a2e,#2d2d4e)}
+.card-body{position:relative;z-index:1;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.card-icon{font-size:42px;margin-bottom:12px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3))}
+.card-name{font-size:16px;font-weight:800;color:#fff;margin-bottom:2px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.card-name-en{direction:ltr;text-align:right;font-size:12px;color:rgba(255,255,255,.6);font-weight:400}
+.card-meta{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.card-badge{padding:3px 10px;border-radius:6px;font-size:10px;font-weight:700;backdrop-filter:blur(4px)}
+.card-badge.egypt{background:rgba(15,59,46,.6);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.card-badge.turkey{background:rgba(15,43,74,.6);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.card-badge.caucasus{background:rgba(45,27,78,.6);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.card-badge.asia{background:rgba(61,42,14,.6);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.card-badge.local{background:rgba(61,14,14,.6);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.card-badge.services{background:rgba(26,26,46,.6);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.1)}
+.card-badge.type{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.08)}
+.card-link{display:block;position:absolute;inset:0;z-index:2}
+
+/* INFO SECTION */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:30px;margin-top:10px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.info-card-title{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.info-card p{font-size:13px;color:var(--text2);line-height:1.8}
+
+/* FOOTER */
+.footer{text-align:center;padding:32px 24px;border-top:1px solid var(--border);font-size:13px;color:var(--text2)}
+.footer a{color:var(--gold)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero{padding:40px 16px 32px}
+  .hero-stats{gap:16px}
+  .hero-stat-num{font-size:22px}
+  .nav-link{padding:10px 14px;font-size:12px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .content{padding:14px 14px 40px}
+  .card-body{padding:14px;min-height:120px}
+  .card-icon{font-size:32px}
+  .card-name{font-size:13px}
+}
+
+@media(max-width:768px){
+  body{font-size:14px}
+  .header{padding:10px 12px}
+  .header h1{font-size:15px}
+  .settings{padding:10px 12px}
+  .settings-grid{grid-template-columns:1fr 1fr!important;gap:6px}
+  .s-box{padding:7px 8px}
+  .filters{padding:8px 12px;gap:6px}
+  .f-input{font-size:12px;padding:5px 8px}
+  .star-btns{gap:4px}
+  .star-btn{font-size:11px;padding:4px 8px}
+  .grid-wrap{padding:10px 12px}
+  .grid{grid-template-columns:1fr!important;gap:10px}
+  .card-head{padding:10px 12px}
+  .card-name{font-size:12px}
+  .periods-wrap{padding:8px 12px;overflow-x:auto}
+  .period-row,.col-header{grid-template-columns:1.2fr 0.8fr 0.6fr 0.6fr 0.6fr;font-size:10px;min-width:380px}
+  .calc-section{padding:10px 12px}
+  .price-boxes{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .p-box{padding:8px 4px}
+  .p-full{font-size:14px}
+  .bar{padding:8px 12px;position:relative;gap:10px;font-size:10px}
+  .site-header{padding:18px 16px 20px}
+  .header-inner{flex-direction:column}
+  .header-titles h1{font-size:20px}
+  .header-titles p{font-size:12px}
+  .controls-bar{padding:10px 16px}
+  .controls-inner{flex-wrap:wrap;gap:10px}
+  .gctrl{width:100%;justify-content:center}
+  .pkg-grid,.cardsGrid{grid-template-columns:1fr!important}
+  .pkg-card,.hotel-card{margin:0}
+  .detail-panel{position:static;width:100%;box-shadow:none}
+  .info-grid{grid-template-columns:1fr!important}
+  .mob-scroll{overflow-x:auto}
+  .mob-scroll table{min-width:400px}
+  .contact-card{flex-direction:column}
+  .tab-btn{font-size:11px;padding:6px 10px}
+  .tabs-bar{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .settings-grid{grid-template-columns:1fr!important}
+  .price-boxes{grid-template-columns:1fr!important;gap:6px}
+  .header-logo-icon{width:34px;height:34px;font-size:17px}
+  .grid{grid-template-columns:1fr!important}
+  .filters{flex-direction:column;align-items:stretch}
+  .site-header{padding:14px 12px 16px}
+  .header-top{flex-direction:column}
+  .controls-inner{flex-direction:column;align-items:stretch}
+  .summary-bar{flex-direction:column;gap:8px}
+  .sum-item{text-align:center}
+  .pricing-table{font-size:12px}
+  .pricing-table td,.pricing-table th{padding:4px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">
+    <div class="header-logo-icon">J</div>
+    <div class="header-logo-text">
+      <span class="en">AL JUDE TRAVEL</span>
+      <span class="ar">الجود للسياحة والسفر</span>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">✈️ الجود للسياحة والسفر — عمان، الأردن</div>
+  <h1>اكتشف جمال العالم<br>مع <span class="hl">الجود للسياحة</span></h1>
+  <p>باقات سياحية شاملة، رحلات شارتر، فنادق ومواصلات — نخدمك في 15 وجهة حول العالم بأفضل الأسعار وأعلى الجودة. رحلتك المثالية تبدأ من هنا.</p>
+  <div class="hero-btns">
+    <a href="#destinations" class="hero-btn hero-btn-primary">📦 تصفح الوجهات</a>
+    <a href="contact.html" class="hero-btn hero-btn-secondary">💬 تواصل معنا</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">15</div><div class="hero-stat-label">وجهة سياحية</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">200+</div><div class="hero-stat-label">باقة وفندق</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">24/7</div><div class="hero-stat-label">خدمة العملاء</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">15+</div><div class="hero-stat-label">سنة خبرة</div></div>
+  </div>
+</div>
+
+<div class="sysbar">
+  <span class="sysbar-label">النظام</span>
+  <span class="sysbar-item"><span class="sysbar-dot green"></span>نشط</span>
+  <span class="sysbar-item" style="color:var(--text2);font-size:12px">نظام إدارة التسعير — لوحات تحكم للموظفين</span>
+</div>
+
+<div class="nav" id="sectionNav">
+  <a href="#sec-egypt" class="nav-link" data-target="sec-egypt">🇪🇬 مصر</a>
+  <a href="#sec-turkey" class="nav-link" data-target="sec-turkey">🇹🇷 تركيا</a>
+  <a href="#sec-caucasus" class="nav-link" data-target="sec-caucasus">🌄 القوقاز</a>
+  <a href="#sec-asia" class="nav-link" data-target="sec-asia">🌏 آسيا</a>
+  <a href="#sec-local" class="nav-link" data-target="sec-local">🇯🇴 الأردن</a>
+  <a href="#sec-services" class="nav-link" data-target="sec-services">⚙️ الخدمات</a>
+</div>
+
+<div class="search-wrap">
+  <input class="search-input" id="search" placeholder="ابحث عن وجهة أو خدمة..." oninput="filterCards(this.value)">
+</div>
+
+<div class="content" id="destinations">
+
+<!-- EGYPT -->
+<div class="section" id="sec-egypt" data-region="egypt">
+  <div class="section-header">
+    <span class="section-title">🇪🇬 مصر</span>
+    <span class="section-count">2</span>
+    <div class="section-header-bar"></div>
+  </div>
+  <div class="grid">
+    <div class="card" data-name="شرم الشيخ Sharm El Sheikh" data-region="egypt">
+      <a href="sharm-el-sheikh.html" class="card-link"></a>
+      <div class="card-bg egypt" style="background-image:url('https://images.unsplash.com/photo-1665643956022-ee053e925743?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏖️</div>
+        <div class="card-name">شرم الشيخ</div>
+        <div class="card-name-en">Sharm El Sheikh</div>
+        <div class="card-meta">
+          <span class="card-badge egypt">مصر</span>
+          <span class="card-badge type">فنادق</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="الغردقة Hurghada" data-region="egypt">
+      <a href="hurghada.html" class="card-link"></a>
+      <div class="card-bg egypt" style="background-image:url('https://images.unsplash.com/photo-1722264222007-3e4f1808db3e?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏝️</div>
+        <div class="card-name">الغردقة</div>
+        <div class="card-name-en">Hurghada</div>
+        <div class="card-meta">
+          <span class="card-badge egypt">مصر</span>
+          <span class="card-badge type">فنادق</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TURKEY -->
+<div class="section" id="sec-turkey" data-region="turkey">
+  <div class="section-header">
+    <span class="section-title">🇹🇷 تركيا</span>
+    <span class="section-count">3</span>
+    <div class="section-header-bar"></div>
+  </div>
+  <div class="grid">
+    <div class="card" data-name="اسطنبول Istanbul" data-region="turkey">
+      <a href="istanbul.html" class="card-link"></a>
+      <div class="card-bg turkey" style="background-image:url('https://images.unsplash.com/photo-1763965367191-6455ef032c79?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🕌</div>
+        <div class="card-name">اسطنبول</div>
+        <div class="card-name-en">Istanbul</div>
+        <div class="card-meta">
+          <span class="card-badge turkey">تركيا</span>
+          <span class="card-badge type">باقات</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="أنطاليا Antalya" data-region="turkey">
+      <a href="antalya.html" class="card-link"></a>
+      <div class="card-bg turkey" style="background-image:url('https://images.unsplash.com/photo-1728603980975-339840841e0d?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏖️</div>
+        <div class="card-name">أنطاليا</div>
+        <div class="card-name-en">Antalya</div>
+        <div class="card-meta">
+          <span class="card-badge turkey">تركيا</span>
+          <span class="card-badge type">فنادق</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="طرابزون Trabzon" data-region="turkey">
+      <a href="trabzon.html" class="card-link"></a>
+      <div class="card-bg turkey" style="background-image:url('https://images.unsplash.com/photo-1767614448461-d5a9c8f282b0?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏔️</div>
+        <div class="card-name">طرابزون</div>
+        <div class="card-name-en">Trabzon</div>
+        <div class="card-meta">
+          <span class="card-badge turkey">تركيا</span>
+          <span class="card-badge type">فنادق</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAUCASUS -->
+<div class="section" id="sec-caucasus" data-region="caucasus">
+  <div class="section-header">
+    <span class="section-title">🌄 القوقاز</span>
+    <span class="section-count">2</span>
+    <div class="section-header-bar"></div>
+  </div>
+  <div class="grid">
+    <div class="card" data-name="أذربيجان Azerbaijan" data-region="caucasus">
+      <a href="azerbaijan.html" class="card-link"></a>
+      <div class="card-bg caucasus" style="background-image:url('https://images.unsplash.com/photo-1758440642066-cc1881dfc5ab?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏛️</div>
+        <div class="card-name">أذربيجان</div>
+        <div class="card-name-en">Azerbaijan</div>
+        <div class="card-meta">
+          <span class="card-badge caucasus">القوقاز</span>
+          <span class="card-badge type">باقات</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="جورجيا Georgia" data-region="caucasus">
+      <a href="georgia.html" class="card-link"></a>
+      <div class="card-bg caucasus" style="background-image:url('https://images.unsplash.com/photo-1759506788806-5eb94a84784a?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">⛰️</div>
+        <div class="card-name">جورجيا</div>
+        <div class="card-name-en">Georgia</div>
+        <div class="card-meta">
+          <span class="card-badge caucasus">القوقاز</span>
+          <span class="card-badge type">باقات</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ASIA -->
+<div class="section" id="sec-asia" data-region="asia">
+  <div class="section-header">
+    <span class="section-title">🌏 آسيا</span>
+    <span class="section-count">7</span>
+    <div class="section-header-bar"></div>
+  </div>
+  <div class="grid">
+    <div class="card" data-name="إندونيسيا وبالي Indonesia Bali" data-region="asia">
+      <a href="indonesia-bali.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1778163182171-396f49e3c549?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏝️</div>
+        <div class="card-name">إندونيسيا وبالي</div>
+        <div class="card-name-en">Indonesia & Bali</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="ماليزيا Malaysia" data-region="asia">
+      <a href="malaysia.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1764923163983-486b18540f72?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏙️</div>
+        <div class="card-name">ماليزيا</div>
+        <div class="card-name-en">Malaysia</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="جزر المالديف Maldives" data-region="asia">
+      <a href="maldives.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1769389352398-f7b694034eb5?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🌴</div>
+        <div class="card-name">جزر المالديف</div>
+        <div class="card-name-en">Maldives</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="سنغافورة Singapore" data-region="asia">
+      <a href="singapore.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1517188206596-1e1f7c954177?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏗️</div>
+        <div class="card-name">سنغافورة</div>
+        <div class="card-name-en">Singapore</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="سريلانكا Sri Lanka" data-region="asia">
+      <a href="sri-lanka.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1776776235659-f30bc9628f72?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🏞️</div>
+        <div class="card-name">سريلانكا</div>
+        <div class="card-name-en">Sri Lanka</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="تايلاند Thailand" data-region="asia">
+      <a href="thailand.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1753542763946-022d5f08dee4?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🌺</div>
+        <div class="card-name">تايلاند</div>
+        <div class="card-name-en">Thailand</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="فيتنام Vietnam" data-region="asia">
+      <a href="vietnam.html" class="card-link"></a>
+      <div class="card-bg asia" style="background-image:url('https://images.unsplash.com/photo-1761127138372-cad230082b19?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🇻🇳</div>
+        <div class="card-name">فيتنام</div>
+        <div class="card-name-en">Vietnam</div>
+        <div class="card-meta">
+          <span class="card-badge asia">آسيا</span>
+          <span class="card-badge type">DMC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCAL -->
+<div class="section" id="sec-local" data-region="local">
+  <div class="section-header">
+    <span class="section-title">🇯🇴 الأردن</span>
+    <span class="section-count">1</span>
+    <div class="section-header-bar"></div>
+  </div>
+  <div class="grid">
+    <div class="card" data-name="العقبة Aqaba" data-region="local">
+      <a href="aqaba.html" class="card-link"></a>
+      <div class="card-bg local" style="background-image:url('https://images.unsplash.com/photo-1649808770884-1ffb672bcb77?w=400&q=80&auto=format&fit=crop')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">🤿</div>
+        <div class="card-name">العقبة</div>
+        <div class="card-name-en">Aqaba</div>
+        <div class="card-meta">
+          <span class="card-badge local">الأردن</span>
+          <span class="card-badge type">فنادق</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="sec-services" data-region="services">
+  <div class="section-header">
+    <span class="section-title">⚙️ الخدمات</span>
+    <span class="section-count">2</span>
+    <div class="section-header-bar"></div>
+  </div>
+  <div class="grid">
+    <div class="card" data-name="الشارتر Charter Flights" data-region="services">
+      <a href="charter.html" class="card-link"></a>
+      <div class="card-bg services"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">✈️</div>
+        <div class="card-name">الشارتر</div>
+        <div class="card-name-en">Charter Flights</div>
+        <div class="card-meta">
+          <span class="card-badge services">خدمة</span>
+          <span class="card-badge type">رحلات</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" data-name="اتصل بنا Contact" data-region="services">
+      <a href="contact.html" class="card-link"></a>
+      <div class="card-bg services"></div>
+      <div class="card-overlay"></div>
+      <div class="card-body">
+        <div class="card-icon">📞</div>
+        <div class="card-name">اتصل بنا</div>
+        <div class="card-name-en">Contact Us</div>
+        <div class="card-meta">
+          <span class="card-badge services">خدمة</span>
+          <span class="card-badge type">تواصل</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO CARDS -->
+<div class="info-grid">
+  <div class="info-card">
+    <div class="info-card-title">💡 كيفية الاستخدام</div>
+    <p>اختر وجهة من القائمة أعلاه. ستنتقل إلى لوحة التسعير الخاصة بها حيث يمكنك تعديل الأسعار، أرباح التذاكر، هامش الربح، وسعر الصرف مباشرة. جميع التغييرات تظهر فوراً.</p>
+  </div>
+  <div class="info-card">
+    <div class="info-card-title">🔧 ميزات النظام</div>
+    <p>يسمح النظام للموظفين بتعديل سعر التكلفة، الربح الثابت (دينار)، نسبة الربح (٪)، سعر التذكرة، النقل، والتحويل بين العملات. كل لوحة تعمل بشكل مستقل.</p>
+  </div>
+  <div class="info-card">
+    <div class="info-card-title">📁 تنظيم الملفات</div>
+    <p>الملفات منظمة في مجلدات حسب المنطقة: مصر، تركيا، القوقاز، آسيا، الأردن. بالإضافة إلى مجلد الخدمات للشارتر وصفحة الاتصال.</p>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>© 2026 <a href="#">الجود للسياحة والسفر</a> — AL JUDE Travel & Tourism. جميع الحقوق محفوظة.</p>
+  <p style="margin-top:4px;font-size:12px">عمان — الأردن | هاتف: <a href="tel:+962777066800">077-706-6800</a> | واتساب: <a href="https://wa.me/962777066005">962777066005+</a></p>
+</div>
+
+<script>
+function filterCards(val) {
+  const q = val.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    const name = c.getAttribute('data-name') || '';
+    c.style.display = (!q || name.toLowerCase().includes(q)) ? '' : 'none';
+  });
+  document.querySelectorAll('.section').forEach(s => {
+    const visible = [...s.querySelectorAll('.card')].some(c => c.style.display !== 'none');
+    s.style.display = visible ? '' : 'none';
+  });
+}
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+if (sections.length && navLinks.length) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[data-target="${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+}
+</script>
+
+
+  <script>
+if('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+</body>
+</html>

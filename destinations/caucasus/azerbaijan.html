@@ -1,0 +1,1206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ø§Ù„Ø¬ÙˆØ¯ Ù„Ù„Ø³ÙŠØ§Ø­Ø©">
+  <link rel="apple-touch-icon" href="icon.svg">
+<title>Azerbaijan — أذربيجان · Holiday Programs Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.6.0/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F1EEE8;
+    --border: #E2DDD5;
+    --border2: #CBC5BB;
+    --text: #1A1714;
+    --text2: #6B6560;
+    --text3: #9E9890;
+    --accent: #1B4F72;
+    --accent-light: #EAF1F8;
+    --accent-border: #A8C7E0;
+    --gold: #C9952A;
+    --gold-light: #FDF6E8;
+    --gold-border: #EDD38A;
+    --green: #1E6B47;
+    --green-light: #E8F4EE;
+    --green-border: #A0D4B8;
+    --amber: #8B5A0A;
+    --amber-light: #FEF3E2;
+    --amber-border: #F0C97A;
+    --red: #8B2020;
+    --red-light: #FDEAEA;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .site-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 28px 40px 24px;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    right: 80px; top: 40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
+  .header-titles h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+  .header-titles p { font-size: 13px; opacity: 0.7; }
+
+  .controls-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .controls-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .ctrl-label { font-size: 12px; color: var(--text2); font-weight: 500; white-space: nowrap; }
+  .ctrl-input { display: flex; align-items: center; gap: 8px; }
+  .ctrl-input input[type=number] {
+    width: 90px;
+    height: 34px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    padding: 0 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .ctrl-input input[type=number]:focus { border-color: var(--accent); }
+  .divider { width: 1px; height: 28px; background: var(--border); }
+  .currency-toggle {
+    display: flex;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+  }
+  .cur-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: none;
+    color: var(--text2);
+    transition: all 0.15s;
+  }
+  .cur-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .info-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 20px;
+    border: 1px solid var(--accent-border);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  .main { max-width: 1200px; margin: 0 auto; padding: 32px 40px 60px; }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .pkg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .pkg-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--border);
+    transition: background 0.2s;
+  }
+  .pkg-card:hover { border-color: var(--border2); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .pkg-card:hover::before { background: var(--accent); }
+  .pkg-card.active { border-color: var(--accent); box-shadow: var(--shadow-md); }
+  .pkg-card.active::before { background: var(--accent); }
+  .pkg-num { font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .pkg-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 3px; }
+  .pkg-arabic { font-size: 13px; color: var(--text2); direction: rtl; text-align: right; margin-bottom: 8px; }
+  .pkg-sub { font-size: 11px; color: var(--text3); line-height: 1.4; margin-bottom: 10px; }
+  .fly-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 10px; }
+  .fly-chip {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    font-weight: 500;
+  }
+  .pkg-price-from { font-size: 11px; color: var(--text2); padding-top: 8px; border-top: 1px solid var(--border); }
+  .pkg-price-from strong { font-size: 16px; font-weight: 600; color: var(--accent); }
+  .click-hint { font-size: 10px; color: var(--text3); margin-top: 6px; display: flex; align-items: center; gap: 3px; }
+
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    animation: slideIn 0.2s ease-out;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-header {
+    background: linear-gradient(135deg, #1B4F72 0%, #154060 100%);
+    padding: 20px 24px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .detail-pkg-num { font-size: 11px; opacity: 0.6; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .detail-title { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; margin-bottom: 2px; }
+  .detail-arabic { font-size: 14px; opacity: 0.7; direction: rtl; }
+  .detail-sub { font-size: 13px; opacity: 0.65; margin-top: 4px; }
+  .close-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .close-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .tabs-bar {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    background: var(--surface);
+  }
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--text2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; padding: 22px 24px; }
+  .tab-content.active { display: block; }
+
+  .table-wrap { overflow-x: auto; }
+  .pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+  .pricing-table th {
+    background: var(--surface2);
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .pricing-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table tr:hover td { background: var(--bg); }
+  .book-now-btn{background:#b8860b;border:none;border-radius:5px;padding:2px 8px;color:#fff;font-size:13px;cursor:pointer;transition:0.2s}.book-now-btn:hover{background:#a0750a}
+  .meal-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .price-val { font-weight: 600; color: var(--text); }
+  .total-val { font-weight: 700; color: var(--accent); font-size: 14px; }
+  .table-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text2);
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    line-height: 1.5;
+  }
+
+  .itin-day {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .itin-day:hover { border-color: var(--border2); }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: var(--surface2);
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-label { font-size: 11px; font-weight: 700; color: var(--text2); min-width: 48px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .day-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600; white-space: nowrap; }
+  .badge-free { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-optional { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+  .day-title-text { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+  .day-loc { font-size: 11px; color: var(--text3); display: flex; align-items: center; gap: 3px; margin-left: auto; }
+  .chevron { font-size: 14px; color: var(--text3); transition: transform 0.2s; flex-shrink: 0; }
+  .chevron.open { transform: rotate(180deg); }
+  .day-body {
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    display: none;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .day-body.open { display: block; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .info-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .info-card-label { font-size: 11px; color: var(--text2); font-weight: 500; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .info-card-val { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.35; }
+  .section-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .includes-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .includes-list li {
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .includes-list li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .not-includes-list li::before { content: "✕"; color: var(--red); }
+  .note-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .note-box.amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+  .note-box.green { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+  .note-box.blue { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); }
+  .fly-days-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .fly-day-chip {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    font-weight: 600;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 20px 40px 30px;
+    font-size: 12px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  @media (max-width: 700px) {
+    .site-header { padding: 20px; }
+    .controls-bar { padding: 12px 16px; }
+    .main { padding: 20px 16px 40px; }
+    .header-titles h1 { font-size: 20px; }
+    .info-pill { display: none; }
+  }
+
+@media print {
+  @page { margin: 10mm 8mm; size: A4 portrait; }
+  * { background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  .settings, .formula, .calc-btn, .controls-bar, .controls-inner,
+  .filters, .bar, .wa-btn, .child-box, .breakdown,
+  .sysbar, .search-wrap, .hero, .info-grid, .nav,
+  .star-btns, .star-btn, .cnt, .f-input, .f-select,
+  .s-box, .s-input, .s-label, .settings-grid,
+  .periods-title, .col-header, .p-box-usd, .p-label, .p-hotel,
+  .ctrl-label, .ctrl-input, .currency-toggle, .cur-btn, .info-pill, .divider,
+  .click-hint, .close-btn, .tabs-bar, .tab-btn, .day-header, .chevron,
+  .fly-chips, .fly-chip, .summary-bar, .sum-item,
+  .no-period, .gctrl, .gctrl-grid, .togrow, .adjbar, .rates, .print-btn-group { display: none !important; }
+  .header { position: static !important; border: none !important; padding: 10px 0 !important; background: #fff !important; }
+  .header h1 { color: #c9a84c !important; font-size: 18pt; }
+  .header small { color: #666 !important; font-size: 9pt; }
+  .card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ddd !important; border-radius: 6px !important; margin-bottom: 12px !important; }
+  .grid { gap: 10px !important; }
+  .card-head { padding: 8px 12px !important; background: #f8f6f0 !important; border-bottom: 1px solid #e0ddd5 !important; }
+  .card-name { color: #1a1714 !important; font-size: 11pt; }
+  .card-stars { color: #f59e0b !important; }
+  .period-row { border: 1px solid #e0ddd5 !important; padding: 4px 8px !important; margin-bottom: 3px !important; }
+  .calc-section { padding: 8px 12px !important; }
+  .price-boxes { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 6px !important; }
+  .p-box { border-radius: 6px !important; padding: 6px 8px !important; text-align: center !important; }
+  .p-box.sgl { border: 1px solid #f59e0b !important; }
+  .p-box.dbl { border: 1px solid #22c55e !important; }
+  .p-box.tpl { border: 1px solid #60a5fa !important; }
+  .p-box-type { font-size: 8pt; font-weight: 700; }
+  .p-full {white-space:nowrap; font-size: 14pt; font-weight: 800; }
+  .p-box.sgl .p-full {white-space:nowrap; color: #d97706 !important; }
+  .p-box.dbl .p-full {white-space:nowrap; color: #16a34a !important; }
+  .p-box.tpl .p-full {white-space:nowrap; color: #3b82f6 !important; }
+  .print-brand { display: block !important; text-align: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #c9a84c; }
+  .print-brand .name { font-size: 16pt; font-weight: 800; color: #c9a84c; }
+  .print-brand .info { font-size: 8pt; color: #666; margin-top: 2px; }
+  .hdr, .nav-inner, .back-btn, svg { display: none !important; }
+  .card-link { display: none !important; }
+  .pkg-card { break-inside: avoid; border: 1px solid #ddd !important; margin-bottom: 10px !important; }
+  .packages-grid { gap: 10px !important; }
+  .detail-panel { display: block !important; position: static !important; border: 2px solid #c9a84c !important; padding: 10px !important; margin: 10px 0 !important; }
+  .pricing-table { width: 100% !important; border-collapse: collapse !important; }
+  .pricing-table th, .pricing-table td { border: 1px solid #ddd !important; padding: 4px 6px !important; font-size: 9pt !important; }
+  .detail-header { background: #f8f6f0 !important; padding: 8px !important; border-bottom: 1px solid #ddd !important; }
+  .detail-title { color: #1a1714 !important; font-size: 12pt !important; }
+  .detail-arabic { color: #666 !important; font-size: 10pt !important; }
+  .day-body { display: block !important; }
+  .itin-day { break-inside: avoid; }
+  .info-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .info-card { border: 1px solid #ddd !important; padding: 6px !important; border-radius: 4px !important; }
+  .controls { display: none !important; }
+  .d-card { break-inside: avoid; border: 1px solid #ddd !important; }
+  .main { max-width: 100% !important; }
+  .contact-card { break-inside: avoid; border: 1px solid #ddd !important; }
+  a { color: #000 !important; }
+  .card-num { color: #c9a84c !important; }
+  p, span, div { color: #000 !important; }
+  .p-dates { color: #666 !important; }
+  .p-meal { color: #3b82f6 !important; }
+  .p-sgl { color: #d97706 !important; }
+  .p-dbl { color: #16a34a !important; }
+  .p-tpl { color: #3b82f6 !important; }
+  .calc-title { color: #666 !important; }
+  .calc-title span { color: #c9a84c !important; }
+}
+</style>
+</head>
+<body>
+
+<a href="../index.html" style="position:fixed;bottom:20px;left:20px;z-index:2147483647;background:#c9a84c;color:#0a1628;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4);opacity:0.85;transition:opacity .2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">&#8592;</a>
+
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="header-titles">
+        <h1>Azerbaijan · أذربيجان &nbsp;—&nbsp; Holiday Programs Dashboard${1}
+<div class="print-btn-group" style="display:flex;gap:6px;flex-wrap:wrap"><button class="print-btn" onclick="printPage()" style="padding:5px 12px;border:none;border-radius:6px;background:#c9a84c;color:#0a1628;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer"> Print</button><button class="print-btn" onclick="printPage()" style="padding:5px 12px;border:none;border-radius:6px;background:#c9a84c;color:#0a1628;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer"> PDF</button></div>
+        <p>4 packages · 8 days / 7 nights · Baku + Gabala · Flights on Azerbaijan Airlines · Visa included in price</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="controls-inner">
+    <div class="ctrl-label">Profit / person:</div>
+    <div class="ctrl-input">
+      <input type="number" id="profitInput" value="50" min="0" step="5" />
+      <span style="font-size:12px;color:var(--text2)" id="profitCurLabel">JOD</span>
+    </div>
+    <div class="divider"></div>
+    <div class="ctrl-label">Extra visa cost:</div>
+    <div class="ctrl-input">
+      <input type="number" id="visaInput" value="0" min="0" step="5" />
+      <span style="font-size:12px;color:var(--text2)" id="visaCurLabel">JOD</span>
+    </div>
+    <div class="divider"></div>
+    <div class="currency-toggle">
+      <button class="cur-btn active" onclick="setCurrency('JOD',this)">JOD</button>
+      <button class="cur-btn" onclick="setCurrency('USD',this)">USD</button>
+    </div>
+    <div class="info-pill">&#9432;&nbsp; Visa already included in package price · Click a card to view full details</div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="packages-grid" id="pkgGrid"></div>
+  <div id="detailPanel" style="display:none;margin-top:4px;"></div>
+</main>
+
+<footer class="site-footer">
+  All prices in JOD (Jordanian Dinar) · 1 JOD ≈ 1.41 USD · Visa included in all package prices · Flights on Azerbaijan Airlines · Infant (0–1.99 yrs): 200 JOD · Ticket only: 460 JOD · Entrance fees & meal costs outside hotel not included
+</footer>
+
+<script>
+const JOD_USD = 1.41;
+let currency = 'JOD';
+let profit = 50;
+let visaExtra = 0;
+let activeId = null;
+let activeTab = 'pricing';
+
+function fmt(jod) {
+  const v = currency === 'USD' ? Math.round(jod * JOD_USD) : Math.round(jod);
+  return (currency === 'USD' ? '$' : 'JD\u00A0') + v.toLocaleString();
+}
+function fmtTotal(base) { return fmt(base + profit + visaExtra); }
+
+function setCurrency(c, btn) {
+  currency = c;
+  document.querySelectorAll('.cur-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('profitCurLabel').textContent = c;
+  document.getElementById('visaCurLabel').textContent = c;
+  renderAll();
+}
+
+// ─── Package data ────────────────────────────────────────────────────────────
+const packages = [
+  {
+    id: 1,
+    title: "Baku + Gabala — 3★ Package",
+    arabic: "باكو + قبالا — الاقتصادي",
+    subtitle: "Piano Hotel (Baku) · City Hotel (Gabala)",
+    flyDays: ["Check with operator"],
+    route: "Amman ↔ Baku (Azerbaijan Airlines)",
+    dates: "Available on request",
+    accom: "Baku + Gabala (split, 7 nights total)",
+    visaIncluded: true,
+    itinerary: [
+      {day:"Day 1", type:"free", title:"Arrival in Baku — Free Time", loc:"Baku",
+       desc:"Reception at Heydar Aliyev International Airport. Transfer to hotel, room check-in, and free time to rest and explore at your own pace."},
+      {day:"Day 2", type:"free", title:"Martyrs' Lane · Heydar Aliyev Centre · Tarkovi Street", loc:"Baku",
+       desc:"Morning visit to Martyrs' Lane (Şəhidlər Xiyabanı) — a hilltop park with outstanding panoramic views of Baku. From the top you can see the whole capital. Then to the iconic Heydar Aliyev Centre, designed in the shape of President Heydar Aliyev's signature and featuring scale models of Azerbaijani landmarks inside the museum. Lunch at a restaurant. Evening walk along Tarkovi Street (Baku's best promenade) — lined with beautiful restaurants, cafés, and gardens."},
+      {day:"Day 3", type:"free", title:"Travel to Gabala — Mountain Nature", loc:"Gabala",
+       desc:"Drive to the mountain city of Gabala in the foothills of the Greater Caucasus. Enjoy spectacular mountain scenery. The cable car has 4 stations and a thrilling high-speed roller coaster (Coaster). Lunch with a nature view. Check in to hotel and overnight."},
+      {day:"Day 4", type:"free", title:"Nohur Lake & Gabala Land Park", loc:"Gabala",
+       desc:"Excursion to Nohur Lake — a beautiful mountain lake with walking paths, various water and land activities, boat trips on the lake, archery range, and the largest park in Gabala: Gabala Land (a theme park). Return to hotel."},
+      {day:"Day 5", type:"free", title:"Return to Baku", loc:"Baku",
+       desc:"Morning departure from Gabala and scenic drive back to Baku capital. Check in to Baku hotel. Free time to explore the city."},
+      {day:"Day 6", type:"free", title:"Quba & Qussar — Forests of Hajrash", loc:"Quba / Qussar",
+       desc:"Morning bus trip to Shähdagh resort in Quba — known for its cable car and beautiful ski slope (Coaster). Then to the city of Quba and a walk through the stunning Hajrash forests."},
+      {day:"Day 7", type:"free", title:"Bina Bazaar · Caspian Fish Restaurants · Corniche", loc:"Baku",
+       desc:"Visit Bina Bazaar (one of the largest markets in the region with over 4,400 shops). Then to seafood restaurants on the Caspian Sea shore. Baypark Corniche walk. Daniz Mall and Baku Eye Ferris Wheel. Bicycle hire along the Corniche. Mini Venice (Venice-style waterway district). Scooter rides."},
+      {day:"Day 8", type:"free", title:"Departure", loc:"Baku",
+       desc:"Check out, hand over room keys, and transfer to Heydar Aliyev International Airport for the return flight home."}
+    ],
+    hotels: [
+      {baku:"Piano Hotel ★★★", gabala:"City Hotel ★★★", stars:3, meal:"BB", d:590, s:690, child:480}
+    ]
+  },
+  {
+    id: 2,
+    title: "Baku + Gabala — 4★ Package A",
+    arabic: "باكو + قبالا — الفئة الأولى أ",
+    subtitle: "Atlas Hotel (Baku) · Bless Gabala (Gabala)",
+    flyDays: ["Check with operator"],
+    route: "Amman ↔ Baku (Azerbaijan Airlines)",
+    dates: "Available on request",
+    accom: "Baku + Gabala (split, 7 nights total)",
+    visaIncluded: true,
+    itinerary: [
+      {day:"Day 1", type:"free", title:"Arrival in Baku — Free Time", loc:"Baku",
+       desc:"Reception at Heydar Aliyev International Airport. Transfer to hotel, room check-in, and free time to rest and explore at your own pace."},
+      {day:"Day 2", type:"free", title:"Martyrs' Lane · Heydar Aliyev Centre · Tarkovi Street", loc:"Baku",
+       desc:"Morning visit to Martyrs' Lane (Şəhidlər Xiyabanı) — a hilltop park with outstanding panoramic views of Baku. From the top you can see the whole capital. Then to the iconic Heydar Aliyev Centre designed in the shape of President Heydar Aliyev's signature; miniature Azerbaijan landmarks inside the museum. Lunch at a restaurant. Evening walk along Tarkovi Street — Baku's finest promenade lined with restaurants, cafés, and gardens."},
+      {day:"Day 3", type:"free", title:"Travel to Gabala — Mountain Nature", loc:"Gabala",
+       desc:"Drive to the mountain city of Gabala in the foothills of the Greater Caucasus. Enjoy spectacular mountain scenery. The cable car has 4 stations and a high-speed roller coaster. Lunch with a nature view. Check in to hotel and overnight."},
+      {day:"Day 4", type:"free", title:"Nohur Lake & Gabala Land Park", loc:"Gabala",
+       desc:"Excursion to Nohur Lake — a beautiful mountain lake with walking paths, water and land activities, boat trips, archery range, and Gabala Land theme park. Return to hotel."},
+      {day:"Day 5", type:"free", title:"Return to Baku", loc:"Baku",
+       desc:"Morning departure from Gabala and scenic drive back to Baku. Check in to Baku hotel. Free time to explore the city."},
+      {day:"Day 6", type:"free", title:"Quba & Qussar — Forests of Hajrash", loc:"Quba / Qussar",
+       desc:"Morning bus trip to Shähdagh resort in Quba — cable car and beautiful Coaster roller coaster. Then to the city of Quba and a walk through the beautiful Hajrash forests."},
+      {day:"Day 7", type:"free", title:"Bina Bazaar · Caspian Fish Restaurants · Corniche", loc:"Baku",
+       desc:"Visit Bina Bazaar (4,400+ shops). Seafood restaurants on the Caspian shore. Baypark Corniche walk. Daniz Mall and Baku Eye Ferris Wheel. Bicycle hire along the Corniche. Mini Venice district. Scooter rides."},
+      {day:"Day 8", type:"free", title:"Departure", loc:"Baku",
+       desc:"Check out, hand over room keys, and transfer to the airport for the return flight."}
+    ],
+    hotels: [
+      {baku:"Atlas Hotel ★★★★", gabala:"Bless Gabala ★★★★", stars:4, meal:"BB", d:630, s:750, child:480}
+    ]
+  },
+  {
+    id: 3,
+    title: "Baku + Gabala — 4★ Package B",
+    arabic: "باكو + قبالا — الفئة الأولى ب",
+    subtitle: "Central Park Hotel (Baku) · Bless Gabala (Gabala)",
+    flyDays: ["Check with operator"],
+    route: "Amman ↔ Baku (Azerbaijan Airlines)",
+    dates: "Available on request",
+    accom: "Baku + Gabala (split, 7 nights total)",
+    visaIncluded: true,
+    itinerary: [
+      {day:"Day 1", type:"free", title:"Arrival in Baku — Free Time", loc:"Baku",
+       desc:"Reception at Heydar Aliyev International Airport. Transfer to hotel, room check-in, and free time to rest and explore at your own pace."},
+      {day:"Day 2", type:"free", title:"Martyrs' Lane · Heydar Aliyev Centre · Tarkovi Street", loc:"Baku",
+       desc:"Morning visit to Martyrs' Lane — hilltop park with outstanding panoramic views of Baku. Then to the Heydar Aliyev Centre; miniature Azerbaijan landmarks inside the museum. Lunch. Evening walk along Tarkovi Street — Baku's finest promenade."},
+      {day:"Day 3", type:"free", title:"Travel to Gabala — Mountain Nature", loc:"Gabala",
+       desc:"Drive to Gabala in the Greater Caucasus foothills. Spectacular mountain scenery. 4-station cable car and high-speed Coaster roller coaster. Lunch with nature view. Check in and overnight."},
+      {day:"Day 4", type:"free", title:"Nohur Lake & Gabala Land Park", loc:"Gabala",
+       desc:"Excursion to Nohur Lake — walking paths, water and land activities, boat trips, archery range, and Gabala Land theme park. Return to hotel."},
+      {day:"Day 5", type:"free", title:"Return to Baku", loc:"Baku",
+       desc:"Morning departure from Gabala and scenic drive back to Baku. Check in to Baku hotel. Free time."},
+      {day:"Day 6", type:"free", title:"Quba & Qussar — Forests of Hajrash", loc:"Quba / Qussar",
+       desc:"Bus trip to Shähdagh resort in Quba — cable car and Coaster. City of Quba and walk through the Hajrash forests."},
+      {day:"Day 7", type:"free", title:"Bina Bazaar · Caspian Fish Restaurants · Corniche", loc:"Baku",
+       desc:"Bina Bazaar (4,400+ shops). Caspian seafood restaurants. Baypark Corniche. Daniz Mall. Baku Eye Ferris Wheel. Bicycle hire. Mini Venice. Scooter rides."},
+      {day:"Day 8", type:"free", title:"Departure", loc:"Baku",
+       desc:"Check out and transfer to airport for return flight."}
+    ],
+    hotels: [
+      {baku:"Central Park Hotel ★★★★", gabala:"Bless Gabala ★★★★", stars:4, meal:"BB", d:670, s:820, child:480}
+    ]
+  },
+  {
+    id: 4,
+    title: "Baku + Gabala — 5★ Luxury",
+    arabic: "باكو + قبالا — الفاخر",
+    subtitle: "Marriott Hotel (Baku) · Garden Hotel (Gabala)",
+    flyDays: ["Check with operator"],
+    route: "Amman ↔ Baku (Azerbaijan Airlines)",
+    dates: "Available on request",
+    accom: "Baku + Gabala (split, 7 nights total)",
+    visaIncluded: true,
+    itinerary: [
+      {day:"Day 1", type:"free", title:"Arrival in Baku — Free Time", loc:"Baku",
+       desc:"Reception at Heydar Aliyev International Airport. Transfer to the Marriott Hotel, room check-in, and free time to enjoy the city."},
+      {day:"Day 2", type:"free", title:"Martyrs' Lane · Heydar Aliyev Centre · Tarkovi Street", loc:"Baku",
+       desc:"Morning visit to Martyrs' Lane — hilltop park with sweeping panoramic views of Baku. Then to the Heydar Aliyev Centre; miniature Azerbaijan landmarks inside the museum. Lunch at a restaurant. Evening walk along Tarkovi Street — Baku's finest promenade lined with restaurants, cafés and gardens."},
+      {day:"Day 3", type:"free", title:"Travel to Gabala — Mountain Nature", loc:"Gabala",
+       desc:"Drive to Gabala in the Greater Caucasus foothills. Spectacular mountain scenery. 4-station cable car and high-speed Coaster roller coaster. Lunch with a nature and mountain view. Check in to Garden Hotel and overnight."},
+      {day:"Day 4", type:"free", title:"Nohur Lake & Gabala Land Park", loc:"Gabala",
+       desc:"Excursion to Nohur Lake — beautiful mountain lake with walking paths, water and land activities, boat trips, archery range, and the largest park in Gabala: Gabala Land theme park. Return to hotel."},
+      {day:"Day 5", type:"free", title:"Return to Baku", loc:"Baku",
+       desc:"Morning departure from Gabala and scenic drive back to Baku. Check in to Marriott Hotel. Free time to explore the city."},
+      {day:"Day 6", type:"free", title:"Quba & Qussar — Forests of Hajrash", loc:"Quba / Qussar",
+       desc:"Morning bus trip to Shähdagh resort in Quba — cable car and beautiful Coaster roller coaster. Then to the city of Quba and a walk through the beautiful Hajrash forests."},
+      {day:"Day 7", type:"free", title:"Bina Bazaar · Caspian Fish Restaurants · Corniche", loc:"Baku",
+       desc:"Bina Bazaar (4,400+ shops). Caspian seafood restaurants. Baypark Corniche walk. Daniz Mall and Baku Eye. Bicycle hire along the Corniche. Mini Venice. Scooter rides."},
+      {day:"Day 8", type:"free", title:"Departure", loc:"Baku",
+       desc:"Check out, hand over room keys, and transfer to Heydar Aliyev Airport for the return flight home."}
+    ],
+    hotels: [
+      {baku:"Marriott Hotel ★★★★★", gabala:"Garden Hotel ★★★★★", stars:5, meal:"BB", d:800, s:1140, child:480}
+    ]
+  }
+];
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+function renderCards() {
+  const grid = document.getElementById('pkgGrid');
+  grid.innerHTML = packages.map(p => {
+    const base = p.hotels[0].d;
+    const active = activeId === p.id;
+    const stars = p.hotels[0].stars;
+    return `<div class="pkg-card${active?' active':''}" data-pkg-id="${p.id}" onclick="showDetail(${p.id})">
+      <div class="pkg-num">Package ${p.id}</div>
+      <div class="pkg-title">${p.title}</div>
+      <div class="pkg-arabic">${p.arabic}</div>
+      <div class="pkg-sub">${p.subtitle}</div>
+      <div class="fly-chips">
+        <span class="fly-chip" style="background:var(--green-light);color:var(--green);border-color:var(--green-border)">✓ Visa Included</span>
+        <span class="fly-chip">${'★'.repeat(stars)} ${stars}★</span>
+      </div>
+      <div class="pkg-price-from">From <strong>${fmtTotal(base)}</strong> / person (dbl)
+        <span style="font-size:10px;color:var(--text3);display:block;margin-top:2px">B&amp;B · 8 days / 7 nights</span>
+      </div>
+      ${!active?`<div class="click-hint"><span>&#9432;</span> Click to view pricing &amp; itinerary</div>`:''}
+<div style="display:flex;gap:4px;margin-top:8px;border-top:1px solid var(--border);padding-top:8px"><button onclick="event.stopPropagation();printPackage(${p.id})" style="flex:1;padding:5px 8px;border:none;border-radius:6px;background:var(--gold);color:#0a1628;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">🖨️ Print</button><button onclick="event.stopPropagation();downloadPackagePDF(${p.id})" style="flex:1;padding:5px 8px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">📥 Download PDF</button></div>
+    </div>`;
+  }).join('');
+}
+
+function showDetail(id) {
+  activeId = activeId === id ? null : id;
+  activeTab = 'pricing';
+  renderAll();
+  if (activeId) setTimeout(()=>{ document.getElementById('detailPanel').scrollIntoView({behavior:'smooth',block:'start'}); }, 50);
+}
+function closeDetail() { activeId = null; renderAll(); }
+function switchTab(t) { activeTab = t; renderDetail(); }
+function toggleDay(el) {
+  el.nextElementSibling.classList.toggle('open');
+  el.querySelector('.chevron').classList.toggle('open');
+}
+
+function renderDetail() {
+  const panel = document.getElementById('detailPanel');
+  if (!activeId) { panel.style.display='none'; return; }
+  panel.style.display = 'block';
+  const p = packages.find(x => x.id === activeId);
+
+  // ── Pricing tab ──
+  const h = p.hotels[0];
+  const pricingHtml = `
+    <div class="table-wrap">
+    <table class="pricing-table">
+      <thead><tr>
+        <th>Baku Hotel</th>
+        <th>Gabala Hotel</th>
+        <th>Stars</th>
+        <th>Meal</th>
+        <th>Double / Triple<br><span style="font-weight:400;text-transform:none;letter-spacing:0">per person</span></th>
+        <th>Single</th>
+        <th>Child 6–12<br><span style="font-weight:400;text-transform:none;letter-spacing:0">ticket + visa</span></th>
+        <th style="color:var(--accent)">Total (dbl+profit${visaExtra>0?'+visa':''})</th>
+        <th>Book</th>
+      </tr></thead>
+      <tbody>
+        ${p.hotels.map(h=>`<tr>
+          <td style="font-size:12px;font-weight:500">${h.baku}</td>
+          <td style="font-size:12px;font-weight:500">${h.gabala}</td>
+          <td><span style="color:var(--gold);font-size:12px">${'★'.repeat(h.stars)}</span></td>
+          <td><span class="meal-badge">Breakfast (BB)</span></td>
+          <td class="price-val">${fmt(h.d)}</td>
+          <td class="price-val">${fmt(h.s)}</td>
+          <td class="price-val">${fmt(h.child)}</td>
+          <td class="total-val">${fmtTotal(h.d)}</td>
+          <td style="text-align:center"><button onclick="event.stopPropagation();openBooking('${p.title}','${h.baku} / ${h.gabala}')" class="book-now-btn">📋</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+    <div class="table-note">
+      ★ Infant (0–1.99 yrs): ${fmt(200)} &nbsp;|&nbsp; Ticket only (no hotel): ${fmt(460)} &nbsp;|&nbsp; Child 6–12 price includes ticket + visa
+      <br>Total column = base price + ${fmt(profit)} profit${visaExtra>0?' + '+fmt(visaExtra)+' extra visa':''} &nbsp;|&nbsp; Visa already included in all package prices
+    </div>`;
+
+  // ── Itinerary tab ──
+  const itinHtml = p.itinerary.map(d=>`
+    <div class="itin-day">
+      <div class="day-header" onclick="toggleDay(this)">
+        <span class="day-label">${d.day}</span>
+        <span class="day-badge ${d.type==='free'?'badge-free':'badge-optional'}">${d.type==='free'?'✓ Included':'✦ Optional'}</span>
+        <span class="day-title-text">${d.title}</span>
+        <span class="day-loc"><i class="ti ti-map-pin" style="font-size:12px"></i>${d.loc}</span>
+        <i class="ti ti-chevron-down chevron"></i>
+      </div>
+      <div class="day-body">${d.desc}</div>
+    </div>`).join('');
+
+  // ── Info tab ──
+  const infoHtml = `
+    <div class="info-grid">
+      <div class="info-card"><div class="info-card-label">Duration</div><div class="info-card-val">8 days / 7 nights</div></div>
+      <div class="info-card"><div class="info-card-label">Flight</div><div class="info-card-val" style="font-size:13px">${p.route}</div></div>
+      <div class="info-card"><div class="info-card-label">Accommodation</div><div class="info-card-val" style="font-size:12px;line-height:1.4">${p.accom}</div></div>
+      <div class="info-card"><div class="info-card-label">Meal Plan</div><div class="info-card-val">Breakfast (BB)</div></div>
+    </div>
+    <div class="section-heading">What's Included</div>
+    <ul class="includes-list">
+      <li>Round-trip flights on Azerbaijan Airlines (Amman ↔ Baku)</li>
+      <li>Visa for Azerbaijan — included in package price</li>
+      <li>4 free included excursions (Days 2, 3, 4, 6, 7)</li>
+      <li>Airport transfers (arrival and departure)</li>
+      <li>Hotel accommodation with breakfast for full duration</li>
+      <li>Arabic-speaking professional tour guide</li>
+      <li>Modern air-conditioned transport buses</li>
+    </ul>
+    <div class="section-heading" style="margin-top:18px">Not Included</div>
+    <ul class="includes-list not-includes-list">
+      <li>Attraction entrance fees</li>
+      <li>Meals outside the hotel</li>
+      <li>Personal spending and optional activities</li>
+      <li>Health insurance (recommended before travel)</li>
+    </ul>
+    <div class="note-box green" style="margin-top:14px"><i class="ti ti-shield-check" style="font-size:16px;flex-shrink:0"></i><span><strong>Visa Included:</strong> Azerbaijan visa cost is already built into all package prices. No additional visa fee needed.</span></div>
+    <div class="note-box blue" style="margin-top:8px"><i class="ti ti-plane" style="font-size:16px;flex-shrink:0"></i><span><strong>Airline:</strong> All flights operate on Azerbaijan Airlines. Ticket-only price (no hotel): ${fmt(460)}.</span></div>
+    <div class="note-box amber" style="margin-top:8px"><i class="ti ti-info-circle" style="font-size:16px;flex-shrink:0"></i><span>Infant (0–1.99 yrs): ${fmt(200)} &nbsp;·&nbsp; Child (6–12 yrs): ${fmt(480)} includes ticket + visa</span></div>`;
+
+  const tabs = [
+    {id:'pricing', label:'Pricing', icon:'ti-receipt'},
+    {id:'itinerary', label:'Itinerary (Day by Day)', icon:'ti-calendar'},
+    {id:'info', label:'Details & Inclusions', icon:'ti-info-circle'}
+  ];
+  const tabContents = {pricing: pricingHtml, itinerary: itinHtml, info: infoHtml};
+
+  panel.innerHTML = `
+  <div class="detail-panel">
+    <div class="detail-header">
+      <div>
+        <div class="detail-pkg-num">Package ${p.id}</div>
+        <div class="detail-title">${p.title}</div>
+        <div class="detail-arabic">${p.arabic}</div>
+        <div class="detail-sub">${p.subtitle}</div>
+      </div>
+      <button class="close-btn" onclick="closeDetail()"><i class="ti ti-x"></i> Close</button>
+    </div>
+    <div class="tabs-bar">
+      ${tabs.map(t=>`<button class="tab-btn ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')"><i class="ti ${t.icon}"></i>${t.label}</button>`).join('')}
+    </div>
+    ${tabs.map(t=>`<div class="tab-content ${activeTab===t.id?'active':''}">${tabContents[t.id]}</div>`).join('')}
+  </div>`;
+}
+
+function renderAll() {
+  profit = parseInt(document.getElementById('profitInput').value)||0;
+  visaExtra = parseInt(document.getElementById('visaInput').value)||0;
+  renderCards();
+  renderDetail();
+}
+
+document.getElementById('profitInput').addEventListener('input', renderAll);
+document.getElementById('visaInput').addEventListener('input', renderAll);
+renderAll();
+
+window.printPackage = function(id) {
+  var p = packages.find(function(x){return x.id===id});
+  if (!p) return;
+  var curProfit = parseInt(document.getElementById('profitInput').value)||0;
+  var curVisa = parseInt(document.getElementById('visaInput').value)||0;
+  var curCurr = currency;
+  function fmt(jod) {
+    var v = curCurr==='USD' ? Math.round(jod*1.41) : Math.round(jod);
+    return (curCurr==='USD'?'$':'JD\u00A0')+v.toLocaleString();
+  }
+  function fmtT(base){return fmt(base+curProfit+curVisa);}
+  var pricing = '<div class="table-wrap"><table class="pricing-table"><thead><tr>'+
+    '<th>Baku Hotel</th><th>Gabala Hotel</th><th>Stars</th><th>Meal</th>'+
+    '<th>Double / Triple<br><span style="font-weight:400;text-transform:none">per person</span></th>'+
+    '<th>Single</th><th>Child 6-12</th><th style="color:#c9a84c">Total (dbl)</th><th>Book</th>'+
+    '</tr></thead><tbody>'+
+    p.hotels.map(function(h){return '<tr>'+
+      '<td style="font-size:12px;font-weight:500">'+h.baku+'</td>'+
+      '<td style="font-size:12px;font-weight:500">'+h.gabala+'</td>'+
+      '<td><span style="color:#c9a84c;font-size:12px">'+'\u2605'.repeat(h.stars)+'</span></td>'+
+      '<td><span class="meal-badge">Breakfast (BB)</span></td>'+
+      '<td class="price-val">'+fmt(h.d)+'</td>'+
+      '<td class="price-val">'+fmt(h.s)+'</td>'+
+      '<td class="price-val">'+fmt(h.child)+'</td>'+
+      '<td class="total-val">'+fmtT(h.d)+'</td>'+
+      '<td style="text-align:center"><button onclick="event.stopPropagation();openBooking(\''+p.title+'\',\''+h.baku+' / '+h.gabala+'\')" style="background:#b8860b;border:none;border-radius:5px;padding:2px 8px;color:#fff;font-size:12px;cursor:pointer">📋</button></td>'+
+    '</tr>';}).join('')+
+    '</tbody></table></div>'+
+    '<div class="table-note">'+
+    '\u2605 Infant (0-1.99): '+fmt(200)+' | Ticket only: '+fmt(460)+' | Child 6-12 includes ticket + visa'+
+    '<br>Total = base + '+fmt(curProfit)+' profit'+(curVisa>0?' + '+fmt(curVisa)+' extra visa':'')+' | Visa included in price'+
+    '</div>';
+  var itin = p.itinerary.map(function(d){
+    return '<div class="itin-day"><div class="day-header" style="background:#f1eee8;padding:8px 12px;display:flex;align-items:center;gap:8px">'+
+      '<span style="font-size:11px;font-weight:700;color:#6b6560;min-width:48px">'+d.day+'</span>'+
+      '<span style="font-size:10px;padding:2px 8px;border-radius:20px;background:#e8f4ee;color:#1e6b47;border:1px solid #a0d4b8;font-weight:600">'+(d.type==='free'?'Included':'Optional')+'</span>'+
+      '<span style="font-size:13px;font-weight:500;color:#1a1714;flex:1">'+d.title+'</span>'+
+      '<span style="font-size:11px;color:#9e9890;display:flex;align-items:center;gap:3px"> '+d.loc+'</span>'+
+    '</div><div class="day-desc">'+d.desc+'</div></div>';
+  }).join('');
+  var noteHtml = '<div style="margin-top:12px;padding:10px 14px;border-radius:6px;font-size:11pt;background:#e8f4ee;color:#1e6b47;border:1px solid #a0d4b8;line-height:1.5"><strong>Visa Included:</strong> Azerbaijan visa cost is already built into all package prices.</div>'+
+    '<div style="margin-top:8px;padding:10px 14px;border-radius:6px;font-size:11pt;background:#eaf1f8;color:#1b4f72;border:1px solid #a8c7e0;line-height:1.5"><strong>Airline:</strong> Azerbaijan Airlines. Ticket-only: '+fmt(460)+'.</div>';
+  var info = '<div class="info-grid">'+
+    '<div class="info-card"><div class="info-card-label">Duration</div><div class="info-card-val">8 days / 7 nights</div></div>'+
+    '<div class="info-card"><div class="info-card-label">Flight</div><div class="info-card-val" style="font-size:11pt">'+p.route+'</div></div>'+
+    '<div class="info-card"><div class="info-card-label">Accommodation</div><div class="info-card-val" style="font-size:10pt;line-height:1.4">'+p.accom+'</div></div>'+
+    '<div class="info-card"><div class="info-card-label">Meal Plan</div><div class="info-card-val">Breakfast (BB)</div></div>'+
+  '</div>'+
+  '<div class="section-sub-title">What\'s Included</div>'+
+  '<ul>'+
+    '<li>Round-trip flights on Azerbaijan Airlines (Amman Baku)</li>'+
+    '<li>Visa for Azerbaijan - included</li>'+
+    '<li>4+ included excursions (Days 2, 3, 4, 6, 7)</li>'+
+    '<li>Airport transfers (arrival + departure)</li>'+
+    '<li>Hotel accommodation with breakfast</li>'+
+    '<li>Arabic-speaking professional tour guide</li>'+
+    '<li>Modern air-conditioned transport buses</li>'+
+  '</ul>'+
+  '<div class="section-sub-title">Not Included</div>'+
+  '<ul style="list-style:none;padding:0">'+
+    '<li> Attraction entrance fees</li>'+
+    '<li> Meals outside the hotel</li>'+
+    '<li> Personal spending and optional activities</li>'+
+    '<li> Health insurance (recommended before travel)</li>'+
+  '</ul>'+noteHtml;
+  var title = 'Package '+p.id+' - '+p.title;
+  var w = window.open('', '_blank');
+  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>'+title+' | AL JUDE Travel</title>'+
+    '<style>'+
+    '@page{margin:10mm 8mm;size:A4 portrait}'+
+    '*{box-sizing:border-box;margin:0;padding:0}'+
+    'body{font-family:"DM Sans","Cairo",sans-serif;background:#fff!important;color:#000!important;padding:30px 24px;font-size:11pt;line-height:1.5}'+
+    '.print-brand{text-align:center;margin-bottom:18px;padding-bottom:12px;border-bottom:3px solid #c9a84c}'+
+    '.print-brand .name{font-size:20pt;font-weight:800;color:#c9a84c}'+
+    '.print-brand .info{font-size:9pt;color:#666;margin-top:3px}'+
+    '.pkg-header{text-align:center;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #e2ddd5}'+
+    '.pkg-header h2{font-size:18pt;font-weight:700;color:#1b4f72;margin-bottom:4px}'+
+    '.pkg-header .ar{font-size:12pt;color:#666;margin-bottom:6px}'+
+    '.pkg-header .sub{font-size:10pt;color:#888}'+
+    'table{width:100%;border-collapse:collapse;margin:12px 0}'+
+    'th{background:#f1eee8;padding:8px 10px;text-align:left;font-size:10pt;color:#444;font-weight:700;border:1px solid #ddd}'+
+    'td{padding:7px 10px;border:1px solid #ddd;font-size:10pt}'+
+    '.price-val{font-weight:600;color:#1a1714}'+
+    '.total-val{font-weight:700;color:#1b4f72;font-size:11pt}'+
+    '.table-note{font-size:9pt;color:#666;margin-top:6px;padding:6px 10px;background:#f9f9f9;border:1px solid #eee}'+
+    '.section-title{font-size:13pt;font-weight:700;color:#1b4f72;margin:18px 0 10px;padding-bottom:6px;border-bottom:2px solid #c9a84c}'+
+    '.section-sub-title{font-size:11pt;font-weight:700;color:#444;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid #ddd}'+
+    '.itin-day{border:1px solid #e2ddd5;border-radius:6px;margin-bottom:8px;overflow:hidden}'+
+    '.day-desc{padding:10px 12px;font-size:10pt;color:#555;line-height:1.65;border-top:1px solid #e2ddd5}'+
+    '.meal-badge{font-size:10pt;padding:2px 8px;border-radius:20px;background:#e8f4ee;color:#1e6b47;border:1px solid #a0d4b8;font-weight:500;white-space:nowrap}'+
+    '.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}'+
+    '.info-card{border:1px solid #e2ddd5;border-radius:6px;padding:10px 12px;background:#f9f9f9}'+
+    '.info-card-label{font-size:9pt;color:#888;font-weight:500;margin-bottom:3px;text-transform:uppercase}'+
+    '.info-card-val{font-size:11pt;font-weight:600;color:#1a1714}'+
+    'ul{padding-right:20px;margin:6px 0}'+
+    'li{font-size:10pt;color:#555;margin-bottom:3px}'+
+    '.footer-note{text-align:center;margin-top:20px;padding-top:10px;border-top:1px solid #e2ddd5;font-size:9pt;color:#888}'+
+    '</style></head><body>');
+  w.document.write('<div class="print-brand"><div class="name">AL JUDE Travel | \u0627\u0644\u062C\u0648\u062F \u0644\u0644\u0633\u064A\u0627\u062D\u0629 \u0648\u0627\u0644\u0633\u0641\u0631</div><div class="info">Amman, Jordan | Tel: +962 77 706 6800 | WhatsApp: +962 77 706 6005</div></div>');
+  w.document.write('<div class="pkg-header"><h2>'+title+'</h2><div class="ar">'+p.arabic+'</div><div class="sub">'+p.subtitle+'</div></div>');
+  w.document.write('<div class="section-title">Pricing - \u0627\u0644\u0623\u0633\u0639\u0627\u0631</div>'+pricing);
+  w.document.write('<div class="section-title">Itinerary - \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C (\u064A\u0648\u0645 \u0628\u064A\u0648\u0645)</div>'+itin);
+  w.document.write('<div class="section-title">Details & Inclusions - \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644</div>'+info);
+  w.document.write('<div class="footer-note">AL JUDE Travel & Tourism - \u0627\u0644\u062C\u0648\u062F \u0644\u0644\u0633\u064A\u0627\u062D\u0629 \u0648\u0627\u0644\u0633\u0641\u0631 - All prices in '+curCurr+' - Prices valid as of printing date</div>');
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(function(){w.print();w.close()}, 600);
+};
+window.downloadPackagePDF = function(id) { window.printPackage(id); };
+
+</script>
+<script>
+window.printPage = function() {
+  var brand = document.createElement('div');
+  brand.className = 'print-brand';
+  brand.innerHTML = '<div class="name">AL JUDE Travel  |  </div><div class="info">Amman, Jordan | Tel: +962 77 706 6800 | WhatsApp: +962 77 706 6005</div>';
+  var existing = document.querySelector('.print-brand');
+  if (!existing) {
+    document.body.insertBefore(brand, document.body.firstChild);
+  }
+  window.print();
+  var b = document.querySelector('.print-brand');
+  if (b) b.remove();
+};
+window.printCard = function(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var w = window.open('', '_blank');
+  w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + document.title + '</title>');
+  var styles = document.querySelectorAll('style, link[rel=stylesheet]');
+  styles.forEach(function(s) {
+    if (s.tagName === 'STYLE') w.document.write('<style>' + s.innerHTML + '</style>');
+    else if (s.href) w.document.write('<link rel="stylesheet" href="' + s.href + '">');
+  });
+  w.document.write('<style>@page{margin:10mm 8mm}body{background:#fff!important;color:#000!important;padding:20px;font-size:11pt}*{box-shadow:none!important;text-shadow:none!important}.settings,.formula,.calc-btn,.controls-bar,.filters,.bar,.wa-btn,.child-box,.breakdown,.back-btn,.s-box,.s-input,.star-btns,.star-btn,.cnt,.no-period{display:none!important}.card{break-inside:avoid;border:1px solid #ddd!important;margin-bottom:10px!important}svg{display:none!important}.card-link{display:none!important}.price-boxes{display:grid!important;grid-template-columns:1fr 1fr 1fr!important}.p-box{text-align:center!important;padding:6px!important}.p-box.sgl{border:1px solid #f59e0b!important}.p-box.dbl{border:1px solid #22c55e!important}.p-box.tpl{border:1px solid #60a5fa!important}.p-full{white-space:nowrap;font-size:14pt;font-weight:800}.p-box-type{font-size:8pt}.period-row{border:1px solid #ddd!important;padding:4px!important;margin-bottom:3px!important}.print-brand{text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #c9a84c}.print-brand .name{font-size:16pt;font-weight:800;color:#c9a84c}.print-brand .info{font-size:8pt;color:#666}</style>');
+  w.document.write('</head><body>');
+  w.document.write('<div class="print-brand"><div class="name">AL JUDE Travel  |  </div><div class="info">Amman, Jordan | Tel: +962 77 706 6800 | WhatsApp: +962 77 706 6005</div></div>');
+  w.document.write(el.outerHTML);
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(function() { w.print(); w.close(); }, 500);
+};
+</script>
+<script>
+(function() {
+  function addPrintButtons() {
+    var selectors = '.card, .pkg-card, .d-card, .service-card, .package-card, .hotel-card';
+    document.querySelectorAll(selectors).forEach(function(el) {
+      if (el.querySelector('.uprint-btn')) return;
+      if (el.closest('.print-btn-group')) return;
+      if (el.offsetHeight < 50) return;
+      var btn = document.createElement('button');
+      btn.className = 'uprint-btn';
+      btn.textContent = '\uD83D\uDDA8';
+      btn.setAttribute('title', 'Print this item');
+      btn.style.cssText = 'position:absolute;bottom:6px;left:6px;z-index:5;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:#c9a84c;color:#0a1628;font-size:13px;cursor:pointer;opacity:.7;box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:sans-serif;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;transition:opacity .2s';
+      btn.onmouseover = function(){this.style.opacity=1};
+      btn.onmouseout = function(){this.style.opacity=.7};
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        var card = this.closest(selectors);
+        if (!card) return;
+        var w = window.open('', '_blank');
+        w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>' + document.title + '</title>');
+        document.querySelectorAll('style, link[rel=stylesheet]').forEach(function(s) {
+          if (s.tagName === 'STYLE') w.document.write('<style>' + s.innerHTML + '</style>');
+          else if (s.href) w.document.write('<link rel="stylesheet" href="' + s.href + '">');
+        });
+        w.document.write('<style>@page{margin:10mm 8mm}body{background:#fff!important;color:#000!important;padding:20px;font-size:10pt;font-family:sans-serif}*{box-shadow:none!important;text-shadow:none!important}.uprint-btn,.back-btn,.settings,.formula,.calc-btn,.controls-bar,.filters,.bar,.wa-btn,.child-box,.breakdown,.s-box,.s-input,.star-btns,.star-btn,.cnt,.no-period,.click-hint,.close-btn,.tabs-bar,.tab-btn,.fly-chips,.fly-chip,.summary-bar,.sum-item,.print-btn-group{display:none!important}table{width:100%!important;border-collapse:collapse!important}td,th{border:1px solid #ddd!important;padding:4px 6px!important;font-size:9pt!important}.card,.pkg-card,.d-card{break-inside:avoid;border:1px solid #ddd!important;border-radius:6px!important;margin-bottom:10px!important;position:static!important}.card-head{background:#f8f6f0!important;padding:8px 12px!important;border-bottom:1px solid #ddd!important}.price-boxes{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:6px!important}.p-box{text-align:center!important;padding:6px!important;border-radius:6px!important;border:1px solid #ddd!important}.p-full{font-size:14pt;font-weight:800}.p-box-type{font-size:8pt;font-weight:700}.period-row{border:1px solid #ddd!important;padding:4px!important;margin-bottom:3px!important}.print-brand{text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #c9a84c}.print-brand .name{font-size:16pt;font-weight:800;color:#c9a84c}.print-brand .info{font-size:8pt;color:#666}.detail-panel{border:2px solid #c9a84c!important;padding:10px!important}.day-body{display:block!important}.pricing-table th,.pricing-table td{border:1px solid #ddd!important;padding:4px!important}.info-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.info-card{border:1px solid #ddd!important;padding:6px!important}.itin-day,.detail-panel,.contact-card{break-inside:avoid}
+@media(max-width:768px){
+  body{font-size:14px}
+  .header{padding:10px 12px}
+  .header h1{font-size:15px}
+  .settings{padding:10px 12px}
+  .settings-grid{grid-template-columns:1fr 1fr!important;gap:6px}
+  .s-box{padding:7px 8px}
+  .filters{padding:8px 12px;gap:6px}
+  .f-input{font-size:12px;padding:5px 8px}
+  .star-btns{gap:4px}
+  .star-btn{font-size:11px;padding:4px 8px}
+  .grid-wrap{padding:10px 12px}
+  .grid{grid-template-columns:1fr!important;gap:10px}
+  .card-head{padding:10px 12px}
+  .card-name{font-size:12px}
+  .periods-wrap{padding:8px 12px;overflow-x:auto}
+  .period-row,.col-header{grid-template-columns:1.2fr 0.8fr 0.6fr 0.6fr 0.6fr;font-size:10px;min-width:380px}
+  .calc-section{padding:10px 12px}
+  .price-boxes{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .p-box{padding:8px 4px}
+  .p-full{font-size:14px}
+  .bar{padding:8px 12px;position:relative;gap:10px;font-size:10px}
+  .site-header{padding:18px 16px 20px}
+  .header-inner{flex-direction:column}
+  .header-titles h1{font-size:20px}
+  .header-titles p{font-size:12px}
+  .controls-bar{padding:10px 16px}
+  .controls-inner{flex-wrap:wrap;gap:10px}
+  .gctrl{width:100%;justify-content:center}
+  .pkg-grid,.cardsGrid{grid-template-columns:1fr!important}
+  .pkg-card,.hotel-card{margin:0}
+  .detail-panel{position:static;width:100%;box-shadow:none}
+  .info-grid{grid-template-columns:1fr!important}
+  .mob-scroll{overflow-x:auto}
+  .mob-scroll table{min-width:400px}
+  .contact-card{flex-direction:column}
+  .tab-btn{font-size:11px;padding:6px 10px}
+  .tabs-bar{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .settings-grid{grid-template-columns:1fr!important}
+  .price-boxes{grid-template-columns:1fr!important;gap:6px}
+  .header-logo-icon{width:34px;height:34px;font-size:17px}
+  .grid{grid-template-columns:1fr!important}
+  .filters{flex-direction:column;align-items:stretch}
+  .site-header{padding:14px 12px 16px}
+  .header-top{flex-direction:column}
+  .controls-inner{flex-direction:column;align-items:stretch}
+  .summary-bar{flex-direction:column;gap:8px}
+  .sum-item{text-align:center}
+  .pricing-table{font-size:12px}
+  .pricing-table td,.pricing-table th{padding:4px}
+}
+</style></head><body>');
+        w.document.write('<div class="print-brand"><div class="name">AL JUDE Travel | \u0627\u0644\u062C\u0648\u062F \u0644\u0644\u0633\u064A\u0627\u062D\u0629 \u0648\u0627\u0644\u0633\u0641\u0631</div><div class="info">Amman, Jordan | Tel: +962 77 706 6800 | WhatsApp: +962 77 706 6005</div></div>');
+        w.document.write(card.outerHTML);
+        w.document.write('</body></html>');
+        w.document.close();
+        setTimeout(function() { w.print(); w.close(); }, 500);
+      };
+      var origPos = el.style.position;
+      if (origPos !== 'relative' && origPos !== 'absolute' && origPos !== 'fixed') {
+        el.style.position = 'relative';
+      }
+      el.insertBefore(btn, el.firstChild);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(addPrintButtons, 500); });
+  } else {
+    setTimeout(addPrintButtons, 500);
+  }
+  window._addCardPrinters = addPrintButtons;
+})();
+</script>
+
+  <script>
+if('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+
+<div id="bookingOverlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99999;justify-content:center;align-items:center;font-family:Almarai,sans-serif;direction:rtl;" onclick="if(event.target===this)closeBooking()">
+  <div style="background:#fff;border-radius:12px;padding:30px 25px;max-width:450px;width:92%;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 10px 40px rgba(0,0,0,0.3);">
+    <span onclick="closeBooking()" style="position:absolute;top:10px;left:18px;font-size:30px;cursor:pointer;color:#999;line-height:1;font-weight:bold;">&times;</span>
+    <h3 style="color:#b8860b;margin:0 0 5px 0;font-size:20px;">📋 حجز جديد</h3>
+    <p style="color:#666;font-size:13px;margin:0 0 20px 0;">الجود للسياحة والسفر</p>
+    <form id="bookingForm" onsubmit="event.preventDefault();submitBooking();">
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">الباقة</label>
+        <input type="text" id="bkPkg" readonly style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#f5f5f5;box-sizing:border-box;outline:none;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">الفندق / الخدمة</label>
+        <input type="text" id="bkHotel" readonly style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#f5f5f5;box-sizing:border-box;outline:none;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">تاريخ الوصول</label>
+        <input type="date" id="bkCheckin" required style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">تاريخ المغادرة</label>
+        <input type="date" id="bkCheckout" required style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:12px;">
+        <div style="flex:1;">
+          <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">البالغين</label>
+          <input type="number" id="bkAdults" value="2" min="1" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+        </div>
+        <div style="flex:1;">
+          <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">الأطفال</label>
+          <input type="number" id="bkChildren" value="0" min="0" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+        </div>
+        <div style="flex:1;">
+          <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">الرضع</label>
+          <input type="number" id="bkInfants" value="0" min="0" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">رقم واتساب <span style="color:red;">*</span></label>
+        <input type="tel" id="bkPhone" required placeholder="9627xxxxxxxx" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;" dir="ltr">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label style="display:block;font-size:13px;color:#555;margin-bottom:3px;font-weight:bold;">البريد الإلكتروني <span style="color:#999;">(اختياري)</span></label>
+        <input type="email" id="bkEmail" placeholder="example@email.com" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+      </div>
+      <button type="submit" style="width:100%;padding:12px;background:#b8860b;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;font-weight:bold;">إرسال الحجز</button>
+    </form>
+  </div>
+</div>
+<script>
+function openBooking(pkg,hotel){
+  document.getElementById('bkPkg').value=pkg;
+  document.getElementById('bkHotel').value=hotel;
+  document.getElementById('bkCheckin').value='';
+  document.getElementById('bkCheckout').value='';
+  document.getElementById('bkPhone').value='';
+  document.getElementById('bkEmail').value='';
+  document.getElementById('bkAdults').value=2;
+  document.getElementById('bkChildren').value=0;
+  document.getElementById('bkInfants').value=0;
+  document.getElementById('bookingOverlay').style.display='flex';
+}
+function closeBooking(){
+  document.getElementById('bookingOverlay').style.display='none';
+}
+function submitBooking(){
+  var pkg=document.getElementById('bkPkg').value;
+  var hotel=document.getElementById('bkHotel').value;
+  var ci=document.getElementById('bkCheckin').value;
+  var co=document.getElementById('bkCheckout').value;
+  var ad=document.getElementById('bkAdults').value;
+  var ch=document.getElementById('bkChildren').value;
+  var inf=document.getElementById('bkInfants').value;
+  var ph=document.getElementById('bkPhone').value.trim();
+  var em=document.getElementById('bkEmail').value.trim();
+  if(!ph){alert('\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0631\u0642\u0645 \u0648\u0627\u062A\u0633\u0627\u0628');return;}
+  if(!ci||!co){alert('\u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0648\u0635\u0648\u0644 \u0648\u0627\u0644\u0645\u063A\u0627\u062F\u0631\u0629');return;}
+  var msg='\uD83D\uDD04 \u062D\u062C\u0632 \u062C\u062F\u064A\u062F \u2014 \u0627\u0644\u062C\u0648\u062F \u0644\u0644\u0633\u064A\u0627\u062D\u0629 \u0648\u0627\u0644\u0633\u0641\u0631%0A%0A\uD83D\uDCE6 \u0627\u0644\u0628\u0627\u0642\u0629: '+encodeURIComponent(pkg)+'%0A\uD83C\uDFE8 \u0627\u0644\u0641\u0646\u062F\u0642: '+encodeURIComponent(hotel)+'%0A\uD83D\uDCC5 \u0627\u0644\u0648\u0635\u0648\u0644: '+ci+'%0A\uD83D\uDCC5 \u0627\u0644\u0645\u063A\u0627\u062F\u0631\u0629: '+co+'%0A\uD83D\uDC68 \u0627\u0644\u0628\u0627\u0644\u063A\u064A\u0646: '+ad+'%0A\uD83D\uDC76 \u0627\u0644\u0623\u0637\u0641\u0627\u0644: '+ch+'%0A\uD83C\uDF7C \u0627\u0644\u0631\u0636\u0639: '+inf+'%0A\uD83D\uDCF1 \u0648\u0627\u062A\u0633\u0627\u0628: '+encodeURIComponent(ph)+(em?'%0A\u2709\uFE0F \u0625\u064A\u0645\u064A\u0644: '+encodeURIComponent(em):'');
+  window.open('https://wa.me/962777066005?text='+msg,'_blank');
+  closeBooking();
+}
+</script>
+
+</body>
+</html>
